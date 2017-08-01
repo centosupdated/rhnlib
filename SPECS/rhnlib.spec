@@ -4,8 +4,11 @@ Summary: Python libraries for the Spacewalk project
 Name: rhnlib
 URL:     https://fedorahosted.org/spacewalk
 Source0: https://fedorahosted.org/releases/s/p/spacewalk/%{name}-%{version}.tar.gz
+Patch0: rhnlib-2.5.65-1-to-rhnlib-2.5.65-2-el7.patch
+Patch1: rhnlib-2.5.65-2-el7-to-rhnlib-2.5.65-3-el7.patch
+Patch2: rhnlib-2.5.65-3-el7-to-rhnlib-2.5.65-4-el7.patch
 Version: 2.5.65
-Release: 2%{?dist}
+Release: 4%{?dist}
 
 Group: Development/Libraries
 License: GPLv2
@@ -31,6 +34,9 @@ rhnlib is a collection of python modules used by the Spacewalk (http://spacewalk
 
 %prep
 %setup -q
+%patch0 -p1
+%patch1 -p1
+%patch2 -p1
 if [ ! -e setup.py ]; then
     sed -e 's/@VERSION@/%{version}/' -e 's/@NAME@/%{name}/' setup.py.in > setup.py
 fi
@@ -59,8 +65,15 @@ rm -rf $RPM_BUILD_ROOT
 %{python_sitelib}/*
 
 %changelog
-* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 2.5.65-2
-- Mass rebuild 2013-12-27
+* Mon Mar 06 2017 Gennadii Altukhov <galt@redhat.com> 2.5.65-4
+- Resolves: #1409577 - fixed BZ ID in changelog (galt@redhat.com)
+
+* Mon Mar 06 2017 Gennadii Altukhov <galt@redhat.com> 2.5.65-3
+- 1409577 - bump release verion 
+
+* Mon Mar 06 2017 Gennadii Altukhov <galt@redhat.com> 2.5.65-2
+- fix except in rhnlib to make it compatible with Python 2.4 (galt@redhat.com)
+- 1409577 - Reboot loop - rhn_check, rhnsd (jdostal@redhat.com)
 
 * Wed Jul 17 2013 Tomas Kasparek <tkasparek@redhat.com> 2.5.65-1
 - updating copyright years
