@@ -2,13 +2,16 @@
 
 Summary: Python libraries for the Spacewalk project
 Name: rhnlib
-URL:     https://fedorahosted.org/spacewalk
-Source0: https://fedorahosted.org/releases/s/p/spacewalk/%{name}-%{version}.tar.gz
+URL:     https://github.com/spacewalkproject/spacewalk
+Source0: https://github.com/spacewalkproject/spacewalk/archive/%{name}-%{version}.tar.gz
 Patch0: rhnlib-2.5.65-1-to-rhnlib-2.5.65-2-el7.patch
 Patch1: rhnlib-2.5.65-2-el7-to-rhnlib-2.5.65-3-el7.patch
 Patch2: rhnlib-2.5.65-3-el7-to-rhnlib-2.5.65-4-el7.patch
+Patch3: rhnlib-2.5.65-4-el7-to-rhnlib-2.5.65-5-el7.patch
+Patch4: rhnlib-2.5.65-5-el7-to-rhnlib-2.5.65-6-el7.patch
+Patch5: rhnlib-2.5.65-6-el7-to-rhnlib-2.5.65-7-el7.patch
 Version: 2.5.65
-Release: 4%{?dist}
+Release: 7%{?dist}
 
 Group: Development/Libraries
 License: GPLv2
@@ -37,6 +40,9 @@ rhnlib is a collection of python modules used by the Spacewalk (http://spacewalk
 %patch0 -p1
 %patch1 -p1
 %patch2 -p1
+%patch3 -p1
+%patch4 -p1
+%patch5 -p1
 if [ ! -e setup.py ]; then
     sed -e 's/@VERSION@/%{version}/' -e 's/@NAME@/%{name}/' setup.py.in > setup.py
 fi
@@ -65,6 +71,18 @@ rm -rf $RPM_BUILD_ROOT
 %{python_sitelib}/*
 
 %changelog
+* Thu Oct 19 2017 Tomas Kasparek <tkasparek@redhat.com> 2.5.65-7
+- Resolves: #1503953 - upstream project has migrated to github
+  (tkasparek@redhat.com)
+
+* Mon Oct 09 2017 Tomas Kasparek <tkasparek@redhat.com> 2.5.65-6
+- Resolves: #1499794 - revert previous reboot loop changes
+  (tkasparek@redhat.com)
+
+* Thu Sep 21 2017 Tomas Kasparek <tkasparek@redhat.com> 2.5.65-5
+- Resolves: #1471045 - check a state of handshake before shutdown SSL
+  connection (grinrag@gmail.com)
+
 * Mon Mar 06 2017 Gennadii Altukhov <galt@redhat.com> 2.5.65-4
 - Resolves: #1409577 - fixed BZ ID in changelog (galt@redhat.com)
 

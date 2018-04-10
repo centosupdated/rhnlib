@@ -1,0 +1,29 @@
+diff --git a/rhnlib.spec b/rhnlib.spec
+index 36543c0..64d5224 100644
+--- a/rhnlib.spec
++++ b/rhnlib.spec
+@@ -2,10 +2,10 @@
+ 
+ Summary: Python libraries for the Spacewalk project
+ Name: rhnlib
+-URL:     https://fedorahosted.org/spacewalk
+-Source0: https://fedorahosted.org/releases/s/p/spacewalk/%{name}-%{version}.tar.gz
++URL:     https://github.com/spacewalkproject/spacewalk
++Source0: https://github.com/spacewalkproject/spacewalk/archive/%{name}-%{version}.tar.gz
+ Version: 2.5.65
+-Release: 6%{?dist}
++Release: 7%{?dist}
+ 
+ Group: Development/Libraries
+ License: GPLv2
+@@ -59,6 +59,10 @@ rm -rf $RPM_BUILD_ROOT
+ %{python_sitelib}/*
+ 
+ %changelog
++* Thu Oct 19 2017 Tomas Kasparek <tkasparek@redhat.com> 2.5.65-7
++- Resolves: #1503953 - upstream project has migrated to github
++  (tkasparek@redhat.com)
++
+ * Mon Oct 09 2017 Tomas Kasparek <tkasparek@redhat.com> 2.5.65-6
+ - Resolves: #1499794 - revert previous reboot loop changes
+   (tkasparek@redhat.com)
