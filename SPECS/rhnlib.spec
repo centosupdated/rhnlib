@@ -10,8 +10,9 @@ Patch2: rhnlib-2.5.65-3-el7-to-rhnlib-2.5.65-4-el7.patch
 Patch3: rhnlib-2.5.65-4-el7-to-rhnlib-2.5.65-5-el7.patch
 Patch4: rhnlib-2.5.65-5-el7-to-rhnlib-2.5.65-6-el7.patch
 Patch5: rhnlib-2.5.65-6-el7-to-rhnlib-2.5.65-7-el7.patch
+Patch6: rhnlib-2.5.65-7-el7-to-rhnlib-2.5.65-8-el7.patch
 Version: 2.5.65
-Release: 7%{?dist}
+Release: 8%{?dist}
 
 Group: Development/Libraries
 License: GPLv2
@@ -43,6 +44,7 @@ rhnlib is a collection of python modules used by the Spacewalk (http://spacewalk
 %patch3 -p1
 %patch4 -p1
 %patch5 -p1
+%patch6 -p1
 if [ ! -e setup.py ]; then
     sed -e 's/@VERSION@/%{version}/' -e 's/@NAME@/%{name}/' setup.py.in > setup.py
 fi
@@ -71,6 +73,10 @@ rm -rf $RPM_BUILD_ROOT
 %{python_sitelib}/*
 
 %changelog
+* Fri Jul 27 2018 Tomas Kasparek <tkasparek@redhat.com> 2.5.65-8
+- Resolves: #1608425 - forbid old SSL versions during negotiation
+  (tkasparek@redhat.com)
+
 * Thu Oct 19 2017 Tomas Kasparek <tkasparek@redhat.com> 2.5.65-7
 - Resolves: #1503953 - upstream project has migrated to github
   (tkasparek@redhat.com)
