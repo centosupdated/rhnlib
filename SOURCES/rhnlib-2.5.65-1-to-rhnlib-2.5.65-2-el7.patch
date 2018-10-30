@@ -1,5 +1,5 @@
 diff --git a/rhn/connections.py b/rhn/connections.py
-index c237fc4..d615a8c 100644
+index c237fc4677..d615a8c063 100644
 --- a/rhn/connections.py
 +++ b/rhn/connections.py
 @@ -7,7 +7,7 @@
@@ -42,7 +42,7 @@ index c237fc4..d615a8c 100644
              break
  
 diff --git a/rhnlib.spec b/rhnlib.spec
-index 1b85fb2..8828a35 100644
+index 1b85fb24fe..8828a35524 100644
 --- a/rhnlib.spec
 +++ b/rhnlib.spec
 @@ -5,7 +5,7 @@ Name: rhnlib

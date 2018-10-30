@@ -1,5 +1,5 @@
 diff --git a/rhnlib.spec b/rhnlib.spec
-index 36543c0..64d5224 100644
+index 36543c0ff4..64d5224123 100644
 --- a/rhnlib.spec
 +++ b/rhnlib.spec
 @@ -2,10 +2,10 @@
