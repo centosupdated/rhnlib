@@ -2,12 +2,10 @@
 %global build_py3   1
 %endif
 
-%{!?python_sitelib: %define python_sitelib %(%{__python} -c "from distutils.sysconfig import get_python_lib; print get_python_lib()")}
-
 Summary: Python libraries for the Spacewalk project
 Name: rhnlib
 Version: 2.8.6
-Release: 7%{?dist}
+Release: 8%{?dist}
 URL:     https://github.com/spacewalkproject/spacewalk
 Source0: https://github.com/spacewalkproject/spacewalk/archive/%{name}-%{version}.tar.gz
 Patch0: rhnlib-2.8.6-1-to-rhnlib-2.8.6-2-el8.patch
@@ -16,6 +14,7 @@ Patch2: rhnlib-2.8.6-3-el8-to-rhnlib-2.8.6-4-el8.patch
 Patch3: rhnlib-2.8.6-4-el8-to-rhnlib-2.8.6-5-el8.patch
 Patch4: rhnlib-2.8.6-5-el8-to-rhnlib-2.8.6-6-el8.patch
 Patch5: rhnlib-2.8.6-6-el8-to-rhnlib-2.8.6-7-el8.patch
+Patch6: rhnlib-2.8.6-7-el8-to-rhnlib-2.8.6-8-el8.patch
 
 License: GPLv2
 
@@ -55,6 +54,7 @@ rhnlib is a collection of python modules used by the Spacewalk (http://spacewalk
 %patch3 -p1
 %patch4 -p1
 %patch5 -p1
+%patch6 -p1
 if [ ! -e setup.py ]; then
     sed -e 's/@VERSION@/%{version}/' -e 's/@NAME@/%{name}/' setup.py.in > setup.py
 fi
@@ -64,7 +64,6 @@ fi
 
 
 %build
-#%{__python} setup.py build
 make -f Makefile.rhnlib
 
 
@@ -86,6 +85,9 @@ make -f Makefile.rhnlib
 %endif
 
 %changelog
+* Fri Jun 21 2019 Michael Mraka <michael.mraka@redhat.com> 2.8.6-8
+- fixed build error: attempt to use unversioned python
+
 * Mon Feb 04 2019 Michael Mraka <michael.mraka@redhat.com> 2.8.6-7
 - Resolves: #1666099 - python3 is picky about bytes and string
 
