@@ -1,0 +1,26 @@
+diff --git a/rhnlib.spec b/rhnlib.spec
+index 8ed4fada7a..2de48689f4 100644
+--- a/rhnlib.spec
++++ b/rhnlib.spec
+@@ -5,7 +5,7 @@ Name: rhnlib
+ URL:     https://fedorahosted.org/spacewalk
+ Source0: https://fedorahosted.org/releases/s/p/spacewalk/%{name}-%{version}.tar.gz
+ Version: 2.5.65
+-Release: 3%{?dist}
++Release: 4%{?dist}
+ 
+ Group: Development/Libraries
+ License: GPLv2
+@@ -59,8 +59,11 @@ rm -rf $RPM_BUILD_ROOT
+ %{python_sitelib}/*
+ 
+ %changelog
++* Mon Mar 06 2017 Gennadii Altukhov <galt@redhat.com> 2.5.65-4
++- Resolves: #1409577 - fixed BZ ID in changelog (galt@redhat.com)
++
+ * Mon Mar 06 2017 Gennadii Altukhov <galt@redhat.com> 2.5.65-3
+-1409577 - bump release verion 
++- 1409577 - bump release verion 
+ 
+ * Mon Mar 06 2017 Gennadii Altukhov <galt@redhat.com> 2.5.65-2
+ - fix except in rhnlib to make it compatible with Python 2.4 (galt@redhat.com)
